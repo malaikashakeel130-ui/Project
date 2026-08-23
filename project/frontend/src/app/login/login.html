@@ -1,0 +1,23 @@
+<div class="overlay">
+
+  <div class="popup">
+
+    <button class="close" (click)="closePopup()">×</button>
+
+    <h2>Login</h2>
+
+    <p>Enter your username to continue</p>
+
+    <input
+      type="text"
+      placeholder="Enter username"
+      (input)="userName = $any($event.target).value"
+    >
+
+    <button class="login-btn" (click)="login()">
+      Login
+    </button>
+
+  </div>
+
+</div>

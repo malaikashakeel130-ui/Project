@@ -1,0 +1,66 @@
+<div class="main">
+  <div class="head">
+    <input class="search" type="text" placeholder="🔍 Search products" />
+
+    <div class="flex">
+      <button class="product">+ Add Product</button>
+
+      <button class="f">Filter Options</button>
+
+      <button class="A">Actions</button>
+    </div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Brand</th>
+        <th>Stock</th>
+        <th>Rating</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>
+          {{ product.id }}
+        </td>
+        <td class="productname">
+          <img class="img1" [src]="product.image" [alt]="product.name" />
+
+          <span>
+            {{ product.name }}
+          </span>
+        </td>
+
+        <td>
+          {{ product.category }}
+        </td>
+
+        <td>
+          {{ product.brand }}
+        </td>
+
+        <td>
+          {{ product.stock }}
+        </td>
+
+        <td>
+          {{ product.rating }}
+        </td>
+
+        <td class="actions">
+          <img src="calendar.png" alt="View" />
+
+          <img src="edit.png" alt="Edit" />
+
+          <img src="delete.png" alt="Delete" (click)="delProduct(product.id)" />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

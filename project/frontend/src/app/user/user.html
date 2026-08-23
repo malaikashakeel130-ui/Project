@@ -1,0 +1,52 @@
+<h1 class="h1">Users's data</h1>
+
+<div class="grid">
+<div *ngFor="let user of users" class="user">
+
+    <div class="letter">
+        {{user.firstName.charAt(0)}}
+    </div>
+
+    <div class="info">
+  <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+
+  <p>
+    <strong> Email: </strong>
+    {{ user.email }}
+  </p>
+
+  <p>
+    <strong> UserName: </strong>
+       {{ user.username }}
+  </p>
+
+  <p>
+    <strong> Age: </strong>
+    {{ user.age }}
+  </p>
+
+  <p  *ngIf="user.role==='admin'">
+    <strong>Role:</strong> Admin
+  
+  </p>
+
+  <p  *ngIf="user.role==='user'">
+   <strong>Role:</strong> User
+  </p>
+
+    <p  *ngIf="user.role==='manager'">
+   <strong>Role:</strong> manager
+  </p>
+
+
+  <p  *ngIf="user.isActive">
+  <strong>Status:</strong> Active
+  </p>
+
+  <p *ngIf="!user.isActive">
+  <strong>Status:</strong> Inactive
+
+  </p>
+</div>
+</div>
+</div>
